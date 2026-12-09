@@ -105371,7 +105371,7 @@ else if(l.x){s=j.ga71()
 q=j.ga70()
 o=A.e3(A.kl(new A.c3(j.gB4(),l.gQm(),B.aE,B.al,k,!1,k,!1,k),!1,B.hE,q,s),k,k)}else if(s!==!0){s=j.ga7b()
 q=j.ga7a()
-o=A.e3(A.kl(new A.c3(j.gR5(),new A.aIy(a),B.aE,B.al,k,!1,k,!1,k),!1,B.jG,q,s),k,k)}else{if(p)s="friend-status"
+o=A.e3(A.kl(new A.c3(j.gR5(),new A.aIy(a),B.aE,B.al,k,!1,k,!1,k),!1,B.jG,q,s),k,k)}else{if(p)s="friend-status-"+r.e.b
 else s=l.z&&l.gpW()!=null?"friend-review-step":"friend-choose"
 q=t.p
 n=A.b([],q)
