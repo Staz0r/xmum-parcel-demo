@@ -31,8 +31,36 @@
 
   <title>Parcel Tracker</title>
   <link rel="manifest" href="manifest.json">
+  <style>
+    #loading { position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 16px; background: #fff;
+      color: #1f2937; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+      text-align: center; padding: 24px; }
+    #loading .spin { width: 32px; height: 32px; border-radius: 50%;
+      border: 3px solid #dbe3f0; border-top-color: #1d4ed8; animation: spin 0.9s linear infinite; }
+    #loading .slow { display: none; color: #6b7280; font-size: 13px; max-width: 320px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
 </head>
 <body>
+  <!-- Shown until Flutter draws its first frame, so a slow load does not look like a blank page. -->
+  <div id="loading" role="status">
+    <div class="spin"></div>
+    <div>Loading the demo…<br>正在加载演示…</div>
+    <div class="slow" id="loading-slow">Still loading. A slow connection can take up to a minute; please keep this page open.
+      If nothing appears, open the link in Chrome or Safari.<br>
+      仍在加载。网络较慢时可能需要一分钟，请不要关闭页面。如果一直没有显示，请用 Chrome 或 Safari 打开链接。</div>
+  </div>
+  <script>
+    setTimeout(function () {
+      var slow = document.getElementById('loading-slow');
+      if (slow) slow.style.display = 'block';
+    }, 12000);
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('loading');
+      if (el) el.remove();
+    });
+  </script>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
