@@ -31,21 +31,30 @@
 
   <title>Parcel Tracker</title>
   <link rel="manifest" href="manifest.json">
+  <link rel="preload" as="image" href="loading-cat.webp" fetchpriority="high">
   <style>
     #loading { position: fixed; inset: 0; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 16px; background: #fff;
+      align-items: center; justify-content: center; gap: 28px; background: #fff;
       color: #1f2937; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
       text-align: center; padding: 24px; }
-    #loading .spin { width: 32px; height: 32px; border-radius: 50%;
-      border: 3px solid #dbe3f0; border-top-color: #1d4ed8; animation: spin 0.9s linear infinite; }
+    /* The curled-up cat rocks while the app downloads, its face the right way up. */
+    #loading .cat { width: 96px; height: 96px; object-fit: contain; transform-origin: 52% 100%;
+      animation: rock 2.2s ease-in-out infinite; }
     #loading .slow { display: none; color: #6b7280; font-size: 13px; max-width: 320px; }
-    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes rock {
+      0%, 100% { transform: translateX(-7px) rotate(-11deg); }
+      50% { transform: translateX(7px) rotate(11deg); }
+    }
+    @keyframes breathe { 50% { opacity: .6; } }
+    @media (prefers-reduced-motion: reduce) {
+      #loading .cat { animation: breathe 2.4s ease-in-out infinite; }
+    }
   </style>
 </head>
 <body>
   <!-- Shown until Flutter draws its first frame, so a slow load does not look like a blank page. -->
   <div id="loading" role="status">
-    <div class="spin"></div>
+    <img class="cat" src="loading-cat.webp" width="96" height="96" alt="">
     <div>Loading the demo…<br>正在加载演示…</div>
     <div class="slow" id="loading-slow">Still loading. A slow connection can take up to a minute; please keep this page open.
       If nothing appears, open the link in Chrome or Safari.<br>
